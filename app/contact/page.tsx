@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Container } from "@/components/Section";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -7,10 +8,11 @@ import { Flag } from "@/components/Flag";
 import { OfficeHi } from "@/components/OfficeHi";
 import { site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Hiring, or need AI, automation or a website? Email Amit Hasan Nurnabi or connect on LinkedIn.",
-};
+  path: "/contact",
+});
 
 const tracks = [
   {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Container, SectionHead } from "@/components/Section";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { CareerTimeline, SkillLevels } from "@/components/Charts";
@@ -6,10 +7,12 @@ import { ProofStrip } from "@/components/ProofStrip";
 import { MagneticButton } from "@/components/Magnetic";
 import { AboutTelescope } from "@/components/AboutTelescope";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
-  description: "From astronomy competitions in Dhaka to AI engineering at Sejong University in Seoul.",
-};
+  description:
+    "From astronomy competitions in Dhaka to AI engineering at Sejong University in Seoul. IAAC gold medalist, AI product engineer and freelance web designer.",
+  path: "/about",
+});
 
 const values = [
   { t: "Clarity first", b: "If a result is hard to understand, it is not finished. I design outputs people can act on." },

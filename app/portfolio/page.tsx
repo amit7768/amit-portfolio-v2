@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Container } from "@/components/Section";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects, repos, site } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Portfolio",
-  description: "AI products, automation and premium websites. Case studies and GitHub projects by Amit Hasan Nurnabi.",
-};
+  description:
+    "Case studies and code by Amit Hasan Nurnabi: jet engine failure prediction with an LSTM, AI chat automation, and fast, premium websites for brands.",
+  path: "/portfolio",
+});
 
 const isAI = (c: string) => c === "AI / ML" || c === "Automation" || c === "Signal processing";
 

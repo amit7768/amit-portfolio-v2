@@ -8,7 +8,9 @@ import { CountUp } from "@/components/CountUp";
 import { Flag } from "@/components/Flag";
 import { ProjectChart } from "@/components/Charts";
 import { MagneticButton } from "@/components/Magnetic";
-import { projects } from "@/lib/data";
+import { JsonLd, PERSON_ID } from "@/components/JsonLd";
+import { projects, site } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -17,7 +19,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  if (!p) return {};
+  return pageMeta({
+    title: p.title,
+    description: p.summary,
+    path: `/portfolio/${p.slug}`,
+    image: `/img/og/${p.slug}.jpg`,
+    imageAlt: `${p.title}: case study by ${site.name}`,
+  });
 }
 
 const clean = (t: string) => t.replace(/\s*⚑.*$/, "");
@@ -31,6 +40,22 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: p.title,
+          headline: p.title,
+          description: p.summary,
+          url: `${site.url}/portfolio/${p.slug}`,
+          image: `${site.url}/img/og/${p.slug}.jpg`,
+          dateCreated: p.year,
+          genre: p.category,
+          keywords: p.stack.join(", "),
+          creator: { "@id": PERSON_ID },
+          author: { "@id": PERSON_ID },
+        }}
+      />
       <header className="pb-16 pt-36 md:pt-48">
         <Container>
           <Reveal>

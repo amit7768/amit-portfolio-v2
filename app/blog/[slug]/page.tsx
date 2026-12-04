@@ -6,6 +6,8 @@ import { Reveal, SplitText } from "@/components/Reveal";
 import { PostCard } from "@/components/PostCard";
 import { posts, type Block } from "@/lib/posts";
 import { site } from "@/lib/data";
+import { JsonLd, PERSON_ID } from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -14,7 +16,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.excerpt } : {};
+  if (!p) return {};
+  return pageMeta({
+    title: p.title,
+    description: p.excerpt,
+    path: `/blog/${p.slug}`,
+    image: `/img/og/${p.slug}.jpg`,
+    imageAlt: `${p.title}: blog post by ${site.name}`,
+    article: { published: p.date, tags: [p.tag] },
+  });
 }
 
 function Render({ b }: { b: Block }) {
@@ -45,6 +55,23 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          url: `${site.url}/blog/${post.slug}`,
+          mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          image: `${site.url}/img/og/${post.slug}.jpg`,
+          datePublished: post.date,
+          dateModified: post.date,
+          keywords: post.tag,
+          inLanguage: "en",
+          author: { "@id": PERSON_ID, "@type": "Person", name: site.name, url: site.url },
+          publisher: { "@id": PERSON_ID },
+        }}
+      />
       <header className="pb-14 pt-36 md:pt-48">
         <Container className="max-w-[900px]">
           <Reveal>

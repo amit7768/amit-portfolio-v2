@@ -12,6 +12,12 @@ npm run build      # production check
 
 Deploy: Netlify builds every push to `main` (settings in `netlify.toml`).
 
+## SEO and link previews
+
+- Page titles, descriptions, canonical URLs and share cards: `lib/seo.ts` (`pageMeta()`), used by every page.
+- Structured data for Google (Person, WebSite, BlogPosting, CreativeWork): `components/JsonLd.tsx`.
+- Share cards for case studies and blog posts live in `public/img/og/`. After adding or renaming a project or post, run `npm run og` (needs Google Chrome) and commit the new images.
+
 ## Design system (3 colors only)
 
 | Token | Hex | Used for |

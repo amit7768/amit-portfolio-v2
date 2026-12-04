@@ -6,6 +6,9 @@ import { CountUp } from "@/components/CountUp";
 import { Flag } from "@/components/Flag";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { type Stat } from "@/lib/data";
+import { HOME_DESCRIPTION, pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({ description: HOME_DESCRIPTION, path: "" });
 
 const numbers: Stat[] = [
   { value: 97, suffix: "%", label: "score for my IAAC gold medal" },

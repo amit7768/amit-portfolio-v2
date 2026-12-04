@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/Section";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { Arrow } from "@/components/Icons";
 import { posts } from "@/lib/posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog",
-  description: "Notes on AI, product engineering and web design by Amit Hasan Nurnabi.",
-};
+  description: "Notes by Amit Hasan Nurnabi on AI, machine learning, automation and web design, written from real projects.",
+  path: "/blog",
+});
 
 export default function Blog() {
   return (
