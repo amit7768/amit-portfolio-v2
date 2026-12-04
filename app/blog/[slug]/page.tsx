@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/blog/${p.slug}`,
     image: `/img/og/${p.slug}.jpg`,
     imageAlt: `${p.title}: blog post by ${site.name}`,
-    article: { published: p.date, tags: [p.tag] },
+    article: { published: `${p.date}T09:00:00+09:00`, tags: [p.tag] }, // Seoul time
   });
 }
 
@@ -64,8 +64,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           url: `${site.url}/blog/${post.slug}`,
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,
           image: `${site.url}/img/og/${post.slug}.jpg`,
-          datePublished: post.date,
-          dateModified: post.date,
+          datePublished: `${post.date}T09:00:00+09:00`,
+          dateModified: `${post.date}T09:00:00+09:00`,
           keywords: post.tag,
           inLanguage: "en",
           author: { "@id": PERSON_ID, "@type": "Person", name: site.name, url: site.url },
