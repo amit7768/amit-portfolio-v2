@@ -1,0 +1,18 @@
+node_modules
+.next
+.next-dev
+out
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# local only
+*.tar.gz
+Gemini_Generated_Image_*.png
+
+# private notes and raw files (not for the public repo)
+CLAUDE.md
+.claude/
+noise reduction.png
+.netlify

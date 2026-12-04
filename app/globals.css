@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter-tight";
+
+/* ------------------------------------------------------------
+   Design tokens — exactly 3 colors.
+   paper  = background
+   ink    = all text & UI (use /opacity for muted text + borders)
+   cobalt = highlight (CTAs, key numbers, active states)
+------------------------------------------------------------ */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #111827;
+  --color-cobalt: #2747f5;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Shared width for the nav and the hero tracks: hugs the portrait.
+   The head is ~40% of the hero height wide, so the width follows height. */
+.track-w {
+  width: 100%;
+  max-width: 1440px;
+}
+@media (min-width: 768px) {
+  .track-w {
+    max-width: min(1440px, calc(max(100svh, 760px) * 0.4 + 940px));
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: var(--color-paper);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+/* Fluid display sizes */
+.text-mega {
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.text-huge {
+  font-size: clamp(2.4rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.text-hero {
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.text-big {
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* Hairline helpers built from ink, so the palette stays at 3 colors */
+.hairline {
+  border-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-ink) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* ⚑ placeholder badge — remove a <Flag> when you add the real content */
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  border: 1.5px dashed var(--color-cobalt);
+  color: var(--color-cobalt);
+  background: color-mix(in oklab, var(--color-cobalt) 7%, white);
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  font: 600 11px/1.6 var(--font-sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Link underline that grows from the left */
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out-expo);
+}
+.link-u:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Prose for blog + case studies */
+.prose-amit p {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+  margin: 0 0 1.4em;
+}
+.prose-amit h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 2.2em 0 0.7em;
+}
+.prose-amit ul {
+  margin: 0 0 1.6em;
+  padding: 0;
+  list-style: none;
+}
+.prose-amit li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: 0.6em;
+  font-size: 1.075rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+}
+.prose-amit li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.72em;
+  width: 0.55em;
+  height: 1.5px;
+  background: var(--color-cobalt);
+}
+.prose-amit blockquote {
+  border-left: 2px solid var(--color-cobalt);
+  padding: 0.2em 0 0.2em 1.2em;
+  margin: 2em 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.prose-amit pre {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 14px;
+  padding: 1.2em 1.4em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.8em;
+}
+.prose-amit code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
