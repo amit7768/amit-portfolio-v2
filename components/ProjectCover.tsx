@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { CoverKind } from "@/lib/data";
 
 /* Project cover: a real screenshot of the project where possible. Files: public/img/work/<kind>.webp.
-   v2 = screenshot of the live amithasannurnabi.com (old site). dsp = Amit's own image.
+   v2 = screenshot of my previous portfolio (amit-portfolio-2026). dsp = Amit's own image.
    v1 = Unsplash photo (Unsplash license). cnn = Wikimedia Commons, CC BY 4.0: needs the credit below.
    "auto" is a diagram of the Messenger flow until Amit sends an n8n screenshot. */
 /* image credits that the license requires */
@@ -17,7 +17,7 @@ const ALT: Record<CoverKind, string> = {
   spiros: "Spiros streetwear store, home page",
   cnn: "Diagram of a convolutional neural network classifying an image",
   dsp: "A sound wave shown over time and as frequencies",
-  v2: "Portfolio 2026 at amithasannurnabi.com, home page",
+  v2: "My previous portfolio site (2026), home page",
   card: "Digital profile card app with a filled-in card",
   v1: "A laptop showing code",
 };
